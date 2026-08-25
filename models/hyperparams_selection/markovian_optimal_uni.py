@@ -55,11 +55,11 @@ def get_last_mark(N, M, K, X, x_past, N_pi, h, deltati, itter):
         if i > 0:
             if index_queue >= K:
                 X_oldest = last_K[0]
-                kernel_oldest = kernel(X[:, i] - X_oldest, h)
+                kernel_oldest = kernel(X[:, i - K] - X_oldest, h)
 
                 if np.any(kernel_oldest == 0):
                     weights = np.ones(M)
-                    ind_ref = i - K + 1
+                    ind_ref = i - K
                     for j in range(1, K):
                         weights *= kernel(X[:, ind_ref + j] - last_K[j], h)
                 else:
